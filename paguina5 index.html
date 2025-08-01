@@ -1,0 +1,590 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Labiales - Inicio</title>
+  <style>
+    /* Reset y estilo base */
+    body {
+      background-color: #f3e6f8;
+      font-family: 'Poppins', sans-serif;
+      color: #2e003e;
+      margin: 0;
+      padding: 0;
+    }
+    header h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Cabecera y navegación */
+    header {
+      background-color: #4a025f;
+      padding: 20px;
+      text-align: center;
+      color: #ffffff;
+    }
+    nav {
+      background-color: #7a2b8d;
+      padding: 10px 0;
+      text-align: center;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 0;
+      margin: 0;
+    }
+    nav li { margin: 0 15px; }
+    nav a {
+      text-decoration: none;
+      color: #fbe9ff;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    nav a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* Carruseel */
+    .carrusel {
+      position: relative;
+      width: 90%;
+      max-width: 2000px;
+      height: 450px;
+      margin: 20px auto;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    }
+    .slide { position: absolute; width: 100%; height: 100%; display: none; }
+    .slide.activa { display: block; }
+    .carrusel-imagen {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(70%);
+    }
+    .texto-carrusel {
+      position: absolute;
+      bottom: 20px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      color: #fadfff;
+      font-size: 24px;
+      font-weight: bold;
+      text-shadow: 0 0 10px rgb(153, 0, 255);
+    }
+    .btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(255, 255, 255, 0.7);
+      border: none;
+      font-size: 25px;
+      padding: 8px;
+      cursor: pointer;
+      z-index: 10;
+      border-radius: 50%;
+    }
+    .anterior { left: 10px; }
+    .siguiente { right: 10px; }
+    .btn:hover { background-color: #c95bb8; color: #fff; }
+    .puntos { text-align: center; margin-top: 10px; }
+    .punto {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin: 0 5px;
+      background-color: #ddd;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .punto.activo { background-color: #a44ac9; }
+
+    /* Galería de productos */
+    .galeria-productos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px;
+    }
+    .producto {
+      background-color: #fff0fb;
+      border: 2px solid #d28edb;
+      border-radius: 12px;
+      padding: 15px;
+      width: 250px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .producto:hover { transform: scale(1.03); }
+    .producto img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .producto h3 {
+      font-size: 18px;
+      color: #5d0175;
+      margin: 10px 0 5px;
+    }
+    .producto p {
+      font-size: 14px;
+      color: #333;
+      flex-grow: 1;
+    }
+    .producto button {
+      background-color: #a44ac9;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    .producto button:hover {
+      background-color: #7a2b8d;
+    }
+    .producto.derecha {
+      margin-left: auto;
+    }
+
+   
+    @media (max-width: 600px) {
+      nav a { font-size: 14px; padding: 5px; }
+      .galeria-productos {
+        justify-content: center;
+      }
+      .producto {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+
+    /*Pie de paguina*/
+
+ 
+    footer {
+      background-color: #4a025f;
+      color: #ffffff;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    footer h4 {
+      margin-bottom: 10px;
+      font-size: 18px;
+      color: #fbe9ff;
+    }
+
+    footer ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    footer li {
+      margin-bottom: 8px;
+    }
+
+    footer a {
+      color: #fadfff;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-section {
+      margin-bottom: 20px;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+    }
+
+    .footer-bottom {
+      margin-top: 30px;
+      font-size: 14px;
+      color: #d7b3e5;
+    }
+
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Bienvenida al paraíso de los labios: donde cada labial cuenta una historia de color y encanto.</h1>
+  </header>
+
+  <nav>
+    <ul>
+        <li><a href="index.html">início</a></li>
+     
+      <li><a href="paguina6 index.html">Sombras para ojos</a></li>
+      <li><a href="paguina7 index.html">Bases y más</a></li>
+      <li><a href="brochas index.html">Brochas & Accesorios</a></li>
+    </ul>
+  </nav>
+
+  <div class="carrusel">
+    <div class="slide activa">
+      <img class="carrusel-imagen" src="https://i.pinimg.com/originals/63/d4/1d/63d41db7aa2101c1965d1dd85e669260.jpg" alt="Labial 1">
+      <div class="texto-carrusel">Labial Rosa Encanto</div>
+    </div>
+    <div class="slide">
+      <img class="carrusel-imagen" src="https://www.akciosvasarlas.hu/shop_ordered/89406/pic/Tartalom/illatszerek-kozmetikumok.jpg" alt="Labial 2">
+      <div class="texto-carrusel">Lip Gloss</div>
+    </div>
+    <div class="slide">
+      <img class="carrusel-imagen" src="https://infinitekparis.com/wp-content/uploads/2022/10/BLOG-TINTA-PARA-LABIOS-2-labios.jpg" alt="Labial 3">
+      <div class="texto-carrusel">Tintas para labios</div>
+    </div>
+    <button class="btn anterior">&#10094;</button>
+    <button class="btn siguiente">&#10095;</button>
+  </div>
+
+  <div class="puntos">
+    <span class="punto activo" data-indice="0"></span>
+    <span class="punto" data-indice="1"></span>
+    <span class="punto" data-indice="2"></span>
+  </div>
+<!--Mates-->
+  <div class="contenedor">
+   <h2 style="text-align: center;">El mundo maravilloso de los labiales, donde cada color tiene su propia historia</h2>
+<h2 style="text-align: center;">Labiales Mates</h2>
+
+  </div>
+
+  <div class="galeria-productos">
+    <div class="producto">
+      <img src="https://arbellgbazonanorte.com.ar/wp-content/uploads/2018/01/c588-labialmaterosa-1.png" alt="Labial Mate Rosa | Urbana">
+      <h3>Labial Mate Rosa | Urbana</h3>
+      <p>Color duradero, textura suave y acabado elegante. Perfecto para un look romántico y sofisticado.</p>
+      <button>Comprar</button>
+    </div>
+
+    <div class="producto">
+      <img src="https://arbellgbazonanorte.com.ar/wp-content/uploads/2018/01/mk00019-labialciruela-1-300x300.png" alt="Labial Humectante Ciruela Cremoso | Urbana">
+      <h3>Labial Humectante Ciruela Cremoso | Urbana</h3>
+      <p>Color duradero, textura suave y acabado elegante. Perfecto para verse elegante y exótica.</p>
+      <button>Comprar</button>
+    </div>
+
+    <div class="producto">
+      <img src="https://arbellgbazonanorte.com.ar/wp-content/uploads/2018/01/c563-labialmarsala-1.png" alt="Labial Mate Rosa Pastel Hidratante | Urbana">
+      <h3>Labial Mate Rosa Pastel Hidratante | Urbana</h3>
+      <p>Un tono suave y delicado que resalta la belleza natural de tus labios. Fórmula enriquecida con agentes hidratantes para confort todo el día.</p>
+      <button>Comprar</button>
+    </div>
+
+    <div class="producto">
+      <img src="https://arbellgbazonanorte.com.ar/wp-content/uploads/2018/01/mk00014-labialavellana-1.png" alt="Labial Humectante Avellana Perlado | Urbana">
+      <h3>Labial Humectante Avellana Perlado | Urbana</h3>
+      <p>Un tono cálido y elegante con textura cremosa que hidrata y aporta un brillo natural.</p>
+      <button>Comprar</button>
+    </div>
+
+    <div class="producto">
+      <img src="https://arbellgbazonanorte.com.ar/wp-content/uploads/2018/01/c493-labialperladocappu-1.png" alt="Labial perlado Cappuccino | Urbana">
+      <h3>Labial perlado Cappuccino | Urbana</h3>
+      <p>Tono neutro con acabado perlado que realza tus labios con elegancia y brillo sutil.</p>
+      <button>Comprar</button>
+    </div>
+
+    <div class="producto">
+      <img src="https://arbellgbazonanorte.com.ar/wp-content/uploads/2018/01/c484-labialrubi-1.png" alt="Labial cremoso Rubí | Urbana">
+      <h3>Labial cremoso Rubí | Urbana</h3>
+      <p>Rojo profundo y vibrante para un toque clásico y audaz.</p>
+      <button>Comprar</button>
+    </div>
+
+    <div class="producto">
+      <img src="https://arbellgbazonanorte.com.ar/wp-content/uploads/2018/01/c491-labialperladorosa-1.png" alt="Labial perlado Rosa | Urbana">
+      <h3>Labial perlado Rosa | Urbana</h3>
+      <p>Tono delicado y fresco con acabado perlado que ilumina tu sonrisa.</p>
+      <button>Comprar</button>
+    </div>
+
+    <div class="producto">
+      <img src="https://arbellgbazonanorte.com.ar/wp-content/uploads/2018/01/c489-labialborgon_a-1.png" alt="Labial cremoso Borgoña | Urbana">
+      <h3>Labial cremoso Borgoña | Urbana</h3>
+      <p>Tono borgoña elegante y sofisticado con textura cremosa que hidrata.</p>
+      <button>Comprar</button>
+    </div>
+  </div>
+
+
+<!--Tintas-->
+   <h2 style="text-align: center;">Pinta tus labios con amor, con nuestra tinta llena de color.</h2>
+<h2 style="text-align: center;">Tintas</h2>
+
+
+
+<div class="galeria-productos">
+  <div class="producto">
+    <img src="https://farmacyroom.com/wp-content/uploads/2023/02/5-6.jpg">
+    <h3>Ink Mood Glowy Tint | Fenty Beauty</h3>
+    <p>Un tinte ligero con acabado brillante que envuelve tus labios en un velo de color natural. Ideal para un look juvenil, fresco y lleno de vida.</p>
+    <button>Comprar</button>
+  </div>
+
+  <div class="producto">
+    <img src="https://www.wcosmetics.com.au/cdn/shop/products/16679656448483.png?v=1692770548&width=713">
+    <h3>Gloss Bomb Universal Lip Luminizer | Fenty Beauty</h3>
+    <p>Brillo sutil con fórmula nutritiva que deja tus labios suaves y radiantes. Ideal para realzar cualquier tono de piel con un toque glamoroso.</p>
+    <button>Comprar</button>
+  </div>
+
+  <div class="producto">
+    <img src="https://glowyskinshop.com/cdn/shop/products/prd-front-23283_jpg_800x.webp?v=1681314943">
+    <h3>Ink Mood Glowy Tint | Fenty Beauty</h3>
+    <p>Color vibrante con textura jugosa que se desliza suavemente. Perfecto para realzar tu sonrisa con un acabado luminoso sin esfuerzo.</p>
+    <button>Comprar</button>
+  </div>
+
+  <div class="producto">
+    <img src="https://www.wcosmetics.com.au/cdn/shop/products/06.png?v=1692770548&width=990">
+    <h3>Gloss Bomb Universal Lip Luminizer | Fenty Beauty</h3>
+    <p>Con un acabado cristalino y reflejos multidimensionales, este gloss ilumina tus labios con un efecto jugoso irresistible.</p>
+    <button>Comprar</button>
+  </div>
+
+  <div class="producto">
+    <img src="https://i.pinimg.com/736x/4c/bf/0e/4cbf0e5c4573edbd6e1cb34bed2732ec.jpg">
+    <h3>Gloss Bomb Universal Lip Luminizer | Fenty Beauty</h3>
+    <p>Su fórmula enriquecida deja los labios suaves y llenos de brillo. Un aliado esencial para un look moderno y luminoso.</p>
+    <button>Comprar</button>
+  </div>
+
+  <div class="producto">
+    <img src="https://beautysmart.com.ua/content/images/40/973x660l80mc0/48793281893601.jpeg">
+    <h3>Gloss Bomb Universal Lip Luminizer | Fenty Beauty</h3>
+    <p>Brinda volumen visual inmediato con un acabado elegante y sofisticado. Ideal para cualquier ocasión.</p>
+    <button>Comprar</button>
+  </div>
+
+  <div class="producto">
+    <img src="https://lightupk.com/cdn/shop/products/11brownheaven_1000x_58612a11-5c72-40bb-a15f-cb925fa242f8_jpg.webp?v=1683346545&width=1445">
+    <h3>Gloss Bomb Universal Lip Luminizer | Fenty Beauty</h3>
+    <p>Textura ligera y pigmentos reflectivos para labios que capturan la luz con cada sonrisa.</p>
+    <button>Comprar</button>
+  </div>
+
+  <div class="producto">
+    <img src="https://m.media-amazon.com/images/I/61ttI6Z3ELL._SX569_.jpg">
+    <h3>Gloss Bomb Universal Lip Luminizer | Fenty Beauty</h3>
+    <p>Labios irresistibles con un brillo seductor y suave aroma dulce. El toque final perfecto para tu maquillaje.</p>
+    <button>Comprar</button>
+  </div>
+</div>
+
+
+
+<!--gloss-->
+  <h2 style="text-align: center;">Dulce como fresa, suave como el sol, tu sonrisa brilla con nuestros lip gloss.</h2>
+<h2 style="text-align: center;">Lip Gloss</h2>
+
+
+<div class="galeria-productos">
+  <div class="producto">
+    <img src="https://www.sephora.com/productimages/sku/s2707057-main-zoom.jpg?imwidth=324">
+    <h3>Gloss Bomb Universal Lip Luminizer | Fenty Beauty</h3>
+    <p>Un gloss universal con acabado espejo y textura envolvente. Resalta tus labios con volumen y un toque de glamour.</p>
+    <button>Comprar</button>
+  </div>
+
+  <div class="producto">
+    <img src="https://milabubeautyreview.com/wp-content/uploads/2023/11/Fenty-Gloss-Bomb-Hot-Chocolit-1320x1320.png">
+    <h3>Gloss Bomb Hot Chocolit | Fenty Beauty</h3>
+    <p>Tono cálido y cremoso con partículas reflectivas que aportan sofisticación y profundidad al look.</p>
+    <button>Comprar</button>
+  </div>
+
+  <div class="producto">
+    <img src="https://everythingbeautygh.com/wp-content/uploads/2129-2-1020x1024.jpg">
+    <h3>Gloss Bomb Universal Lip Luminizer | Fenty Beauty</h3>
+    <p>Explosión de brillo y suavidad en cada aplicación. Ideal para lograr un acabado profesional y radiante.</p>
+    <button>Comprar</button>
+  </div>
+
+  <div class="producto">
+    <img src="https://images.matas.dk/encode/840026669528.jpg">
+    <h3>Gloss Bomb Universal Lip Luminizer | Fenty Beauty</h3>
+    <p>Labios ultra brillantes con fórmula ligera, no pegajosa, que ofrece confort y belleza a partes iguales.</p>
+    <button>Comprar</button>
+  </div>
+
+  <div class="producto">
+    <img src="https://media.ulta.com/i/ulta/2592393?w=400&$ProductCardNeutralBGLight$&fmt=auto">
+    <h3>Gloss Bomb Universal Lip Luminizer | Fenty Beauty</h3>
+    <p>Ideal para llevar solo o sobre tu labial favorito. Este gloss aporta un toque final lleno de luz y elegancia.</p>
+    <button>Comprar</button>
+  </div>
+
+  <div class="producto">
+    <img src="https://image-optimizer-reg.production.sephora-asia.net/images/product_images/zoom_1_Product_35167_20Fenty_20Beauty_20Gloss_20Bomb_20Universal_20Lip_20Luminizer_20Diamond_20Milk_83acc433e4f83031dc7f33ebb54e4c355a19b306_1534933202.png">
+    <h3>Gloss Bomb Diamond Milk | Fenty Beauty</h3>
+    <p>Un gloss de efecto leche diamante que ilumina y suaviza con un acabado etéreo y perlado.</p>
+    <button>Comprar</button>
+  </div>
+
+  <div class="producto">
+    <img src="https://www.makeup.com/product-and-reviews/lip-gloss/'/-/media/project/loreal/brand-sites/mdc/americas/us/articles/2021/july/15-lip-gloss-for-dark-skin/lip-gloss-for-dark-skin-body01-mudc-071521.jpg?w=300&h=300&hash=27506CCCAC54805890E6CFB00AB57F48%27">
+    <h3>L'Oréal Paris Lip Gloss | Nude Glow</h3>
+    <p>Diseñado para realzar labios con tonos profundos. Aporta brillo natural y confort durante todo el día.</p>
+    <button>Comprar</button>
+  </div>
+
+  <div class="producto">
+    <img src="https://buybeautique.com/cdn/shop/files/Blyszczyk-Fenty-Gloss-Bomb-Fuchsia-Flex-9-ml.webp?v=1707410076&width=1946">
+    <h3>Gloss Bomb Fuchsia Flex | Fenty Beauty</h3>
+    <p>Explosión de color fucsia con reflejos intensos. Perfecto para destacar tus labios con personalidad y estilo.</p>
+    <button>Comprar</button>
+  </div>
+</div>
+
+  <!-- Pie de página -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h4>Mapa del sitio</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="paguina5 index.html">Labiales</a></li>
+          <li><a href="paguina6 index.html">Sombras para ojos</a></li>
+          <li><a href="paguina7 index.html">Bases</a></li>
+          <li><a href="brochas index.html">Brochas</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Contacto</h4>
+        <ul>
+          <li>Email: contacto@labialesymás.com</li>
+          <li>Tel: +503 6772 1892</li>
+        </ul>
+      </div>
+
+      
+      
+      <div class="footer-section">
+        <h4>Recursos</h4>
+        <ul>
+          
+          <li><a href="paguina2 index copy.html">Tutoriales</a></li>
+         
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      &copy; 2025 Labiales y más. Todos los derechos reservados.
+    </div>
+  </footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <script>
+    let indice = 0;
+    const slides = document.querySelectorAll(".slide");
+    const puntos = document.querySelectorAll(".punto");
+    const siguiente = document.querySelector(".siguiente");
+    const anterior = document.querySelector(".anterior");
+
+    function mostrarSlide(index) {
+      slides.forEach(s => s.classList.remove("activa"));
+      puntos.forEach(p => p.classList.remove("activo"));
+      slides[index].classList.add("activa");
+      puntos[index].classList.add("activo");
+      indice = index;
+    }
+
+    function siguienteSlide() {
+      let nuevoIndice = (indice + 1) % slides.length;
+      mostrarSlide(nuevoIndice);
+    }
+
+    function anteriorSlide() {
+      let nuevoIndice = (indice - 1 + slides.length) % slides.length;
+      mostrarSlide(nuevoIndice);
+    }
+
+    setInterval(siguienteSlide, 4000);
+    siguiente.addEventListener("click", siguienteSlide);
+    anterior.addEventListener("click", anteriorSlide);
+
+    puntos.forEach(p => {
+      p.addEventListener("click", () => {
+        mostrarSlide(parseInt(p.getAttribute("data-indice")));
+      });
+    });
+  </script>
+
+
+
+

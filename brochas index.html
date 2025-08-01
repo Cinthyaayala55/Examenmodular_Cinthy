@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brochas</title>
+</head>
+<body>
+    <style>
+    /* Reset y estilo base */
+    body {
+      background-color: #f3e6f8;
+      font-family: 'Poppins', sans-serif;
+      color: #2e003e;
+      margin: 0;
+      padding: 0;
+    }
+    header h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Cabecera y navegación */
+    header {
+      background-color: #4a025f;
+      padding: 20px;
+      text-align: center;
+      color: #ffffff;
+    }
+    nav {
+      background-color: #7a2b8d;
+      padding: 10px 0;
+      text-align: center;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 0;
+      margin: 0;
+    }
+    nav li { margin: 0 15px; }
+    nav a {
+      text-decoration: none;
+      color: #fbe9ff;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    nav a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* Carrusel */
+    .carrusel {
+      position: relative;
+      width: 90%;
+      max-width: 2000px;
+      height: 450px;
+      margin: 20px auto;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    }
+    .slide { position: absolute; width: 100%; height: 100%; display: none; }
+    .slide.activa { display: block; }
+    .carrusel-imagen {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(70%);
+    }
+    .texto-carrusel {
+      position: absolute;
+      bottom: 20px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      color: #fadfff;
+      font-size: 24px;
+      font-weight: bold;
+      text-shadow: 0 0 10px rgb(153, 0, 255);
+    }
+    .btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(255, 255, 255, 0.7);
+      border: none;
+      font-size: 25px;
+      padding: 8px;
+      cursor: pointer;
+      z-index: 10;
+      border-radius: 50%;
+    }
+    .anterior { left: 10px; }
+    .siguiente { right: 10px; }
+    .btn:hover { background-color: #c95bb8; color: #fff; }
+    .puntos { text-align: center; margin-top: 10px; }
+    .punto {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin: 0 5px;
+      background-color: #ddd;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .punto.activo { background-color: #a44ac9; }
+
+    /* Galería de productos */
+    .galeria-productos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px;
+    }
+    .producto {
+      background-color: #fff0fb;
+      border: 2px solid #d28edb;
+      border-radius: 12px;
+      padding: 15px;
+      width: 250px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .producto:hover { transform: scale(1.03); }
+    .producto img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .producto h3 {
+      font-size: 18px;
+      color: #5d0175;
+      margin: 10px 0 5px;
+    }
+    .producto p {
+      font-size: 14px;
+      color: #333;
+      flex-grow: 1;
+    }
+    .producto button {
+      background-color: #a44ac9;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    .producto button:hover {
+      background-color: #7a2b8d;
+    }
+    .producto.derecha {
+      margin-left: auto;
+    }
+     
+    footer {
+      background-color: #7a2b8d;
+      color: white;
+      text-align: center;
+      padding: 10px;
+    }
+
+
+    /* Responsive móvil */
+    @media (max-width: 600px) {
+      nav a { font-size: 14px; padding: 5px; }
+      .galeria-productos {
+        justify-content: center;
+      }
+      .producto {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+footer {
+      background-color: #4a025f;
+      color: #ffffff;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    footer h4 {
+      margin-bottom: 10px;
+      font-size: 18px;
+      color: #fbe9ff;
+    }
+
+    footer ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    footer li {
+      margin-bottom: 8px;
+    }
+
+    footer a {
+      color: #fadfff;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-section {
+      margin-bottom: 20px;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+    }
+
+    .footer-bottom {
+      margin-top: 30px;
+      font-size: 14px;
+      color: #d7b3e5;
+    }
+
+
+
+
+
+
+
+
+  </style>
+</head>
+<body>
+
+  <header>
+    </div>
+    <h1>¡Maquillaje impecable empieza con una brocha adecuada!</h1>
+  </header>
+   <nav>
+    <ul>
+      <li><a href="paguina5 index.html">Labiales</a></li>
+      <li><a href="paguina6 index.html">Sombras para ojos</a></li>
+      <li><a href="paguina7 index.html">Bases y más</a></li>
+      
+    </ul>
+  </nav>
+
+
+  <div class="carrusel">
+    <div class="slide activa">
+      <img class="carrusel-imagen" src="https://img.freepik.com/premium-photo/crossed-makeup-brushes_1029375-2805.jpg" alt="Brocha 1">
+      <div class="texto-carrusel">Cada pincelazo es una obra de arte.</div>
+    </div>
+    <div class="slide">
+      <img class="carrusel-imagen" src="https://img.freepik.com/premium-photo/makeup-brushes-powder-white-background-selective-focus_926199-880321.jpg" alt="Brocha 2">
+      <div class="texto-carrusel">El maquillaje no esconde, realza lo que ya eres.</div>
+    </div>
+    <div class="slide">
+      <img class="carrusel-imagen" src="https://thumbs.dreamstime.com/b/glamorous-collection-beauty-products-pink-purple-generated-ai-glamorous-collection-beauty-products-pink-294325924.jpg" alt="Brocha 3">
+      <div class="texto-carrusel">Con cada brocha nace una nueva obra de arte.</div>
+    </div>
+    <button class="btn anterior">&#10094;</button>
+    <button class="btn siguiente">&#10095;</button>
+  </div>
+
+
+  <div class="contenedor">
+    <h2>"Tu maquillaje comienza con la herramienta correcta."</h2>
+    <h2>"Dale a tu piel la suavidad que merece con nuestras brochas diseñadas para crear belleza con cada toque."</h2>
+  </div>
+
+  <div class="galeria-productos">
+    <div class="producto">
+      <img src="https://th.bing.com/th/id/R.29e1f5197164f55286c252a8072b7db7?rik=BGwy28bh946e2w&riu=http%3a%2f%2f4.bp.blogspot.com%2f-MVmBeKB_rkk%2fVMEcpn6MVSI%2fAAAAAAAAIn8%2fQk8I-Ca0WUE%2fs1600%2fSAM_7594.JPG&ehk=dziBQCVYN3j4tLyG0fTy7PStF7RkeyfMb26yrynmbJQ%3d&risl=&pid=ImgRaw&r=0" alt="Foundation brush | Urbana">
+      <h3>Foundation brush</h3>
+      <p>"Cada brocha está diseñada para acompañarte en tu ritual de belleza, acariciar tu piel con suavidad y ayudarte a revelar tu mejor versión con cada trazo."</p>
+      <button>Comprar</button>
+    </div>
+
+    <div class="producto">
+      <img src="https://th.bing.com/th/id/R.7e2ce5e324e7993c47c3ba1014222327?rik=gyXEyWQJWc6VhA&riu=http%3a%2f%2ffarm9.staticflickr.com%2f8408%2f8758253937_423bce5378.jpg&ehk=MYSuxn8BBS2UFqtU4F6N6ePcMe6BRSKbFscumql7Mzc%3d&risl=&pid=ImgRaw&r=0" alt="Powder brush | Urbana">
+      <h3>Powder brush | Urbana</h3>
+      <p>"No se trata solo de maquillaje, sino de cómo te sientes mientras lo aplicas. Estas brochas fueron creadas para que cada toque en tu rostro sea una caricia, una pausa, una forma de reconectar contigo."</p>
+      <button>Comprar</button>
+    </div>
+
+    <div class="producto">
+      <img src="https://th.bing.com/th/id/R.b08615ec0df5aa514ce22b4c5c65df92?rik=QLGPp%2fYwcpyx5Q&riu=http%3a%2f%2f4.bp.blogspot.com%2f-gvFzreYvWCE%2fUfC69d9C3rI%2fAAAAAAAABAU%2feytC0e4dylM%2fs1600%2fbrochas%2brubor.png&ehk=ju8huNtzOwJtyevS%2ff842a%2fXubzUTRwZZm6ggyNYwzg%3d&risl=&pid=ImgRaw&r=0" alt="Blush brush | Urbana">
+      <h3> Blush brush
+| Urbana</h3>
+      <p>"El maquillaje es arte, pero sin las herramientas adecuadas no hay magia: nuestras brochas están hechas para transformar cada rutina en un momento especial, donde tú eres la musa y la artista."</p>
+      <button>Comprar</button>
+    </div>
+
+    <div class="producto">
+      <img src="https://ae01.alicdn.com/kf/HTB1K4SrSVXXXXbjXFXXq6xXFXXXS/1PC-New-Fashion-Women-Pro-Bamboo-Handle-Double-End-Use-Eyebrow-Brush-Eyebrow-Eyeliner-Brushes-Makeup.jpg" alt="Angled brush | Urbana">
+      <h3>Angled brush | Urbana</h3>
+      <p>"Más que aplicar maquillaje, nuestras brochas están pensadas para acompañarte en esos momentos frente al espejo donde no solo embelleces tu piel, sino también tu confianza."</p>
+      <button>Comprar</button>
+    </div>
+
+    <div class="producto">
+      <img src="https://m.media-amazon.com/images/I/619rIMzVjXL._SL1500_.jpg" alt="Lip brush| Urbana">
+      <h3>Lip brush | Urbana</h3>
+      <p>"Cada pincelada cuenta una historia, y con estas brochas puedes escribirla a tu manera: suaves, versátiles y creadas para llevarte del look más natural al más impactante."</p>
+      <button>Comprar</button>
+    </div>
+
+    <div class="producto">
+      <img src="https://m.media-amazon.com/images/I/51cQqpxc9+L.jpg" alt="Blending brush | Urbana">
+      <h3>Blending brush | Urbana</h3>
+      <p>"Porque el maquillaje no empieza con una base ni termina con un iluminador… empieza con una buena brocha, y termina con una sonrisa frente al espejo."</p>
+      <button>Comprar</button>
+    </div>
+
+    <div class="producto">
+      <img src="https://brightbeautycosmetics.com/wp-content/uploads/2023/08/CATALOGO-BRIGHT-BEAUTY-Post-de-Instagram-Cuadrado-2.png" alt="Eyeliner brush | Urbana">
+      <h3>Eyeliner brush | Urbana</h3>
+      <p>"Cada mujer tiene su estilo, su energía, su magia… por eso nuestras brochas están pensadas para adaptarse a ti, no al revés. Que cada aplicación sea un reflejo de tu autenticidad."</p>
+      <button>Comprar</button>
+    </div>
+
+    <div class="producto">
+      <img src="https://estetikamarket.com/wp-content/uploads/2021/10/AE10085_02.jpg" alt="Fan brush | Urbana">
+      <h3>Fan Brush | Urbana</h3>
+      <p>"Cuando tienes la brocha adecuada en la mano, no solo aplicas maquillaje... creas arte, resaltas tu esencia y te regalas un momento para ti."</p>
+      <button>Comprar</button>
+    </div>
+
+    <div class="producto">
+      <img src="https://alurusa.com/wp-content/uploads/2024/04/DALL%C2%B7E-2024-04-06-14.10.25-Create-a-realistic-image-of-a-Collection-of-makeup-brushes-using-vivid-colors.-The-image-should-showcase-an-array-of-makeup-brushes-each-with-disti.webp" alt="Makeup brush | Urbana">
+      <h3>Makeup Brush | Urbana</h3>
+      <p>"Cada una de nuestras brochas ha sido creada pensando en tu piel, en tus rutinas, y en esos minutos frente al espejo donde todo se detiene y solo importa cómo te haces sentir."</p>
+      <button>Comprar</button>
+    </div>
+  </div>
+
+  <!-- Pie de página -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h4>Mapa del sitio</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="paguina5 index.html">Labiales</a></li>
+          <li><a href="paguina6 index.html">Sombras para ojos</a></li>
+          <li><a href="paguina7 index.html">Bases</a></li>
+          <li><a href="#">Brochas</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Contacto</h4>
+        <ul>
+          <li>Email: contacto@labialesymás.com</li>
+          <li>Tel: +503 6772 1892</li>
+        </ul>
+      </div>
+
+      
+      
+      <div class="footer-section">
+        <h4>Recursos</h4>
+        <ul>
+          
+          <li><a href="paguina2 index copy.html">Tutoriales</a></li>
+         
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      &copy; 2025 Labiales y más. Todos los derechos reservados.
+    </div>
+  </footer>
+</body>
+</html>
+</body>
+</html>

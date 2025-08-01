@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Maquillaje y más - Inicio</title>
+  <style>
+    /* Reset y estilo base */
+    body {
+      background-color: #f3e6f8;
+      font-family: 'Poppins', sans-serif;
+      color: #2e003e;
+      margin: 0;
+      padding: 0;
+    }
+    header h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Cabecera y navegación */
+    header {
+      background-color: #4a025f;
+      padding: 20px;
+      text-align: center;
+      color: #ffffff;
+    }
+    nav {
+      background-color: #7a2b8d;
+      padding: 10px 0;
+      text-align: center;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 0;
+      margin: 0;
+    }
+    nav li { margin: 0 15px; }
+    nav a {
+      text-decoration: none;
+      color: #fbe9ff;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    nav a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* Carruseel */
+    .carrusel {
+      position: relative;
+      width: 90%;
+      max-width: 2000px;
+      height: 450px;
+      margin: 20px auto;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    }
+    .slide { position: absolute; width: 100%; height: 100%; display: none; }
+    .slide.activa { display: block; }
+    .carrusel-imagen {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(70%);
+    }
+    .texto-carrusel {
+      position: absolute;
+      bottom: 20px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      color: #fadfff;
+      font-size: 24px;
+      font-weight: bold;
+      text-shadow: 0 0 10px rgb(153, 0, 255);
+    }
+    .btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(255, 255, 255, 0.7);
+      border: none;
+      font-size: 25px;
+      padding: 8px;
+      cursor: pointer;
+      z-index: 10;
+      border-radius: 50%;
+    }
+    .anterior { left: 10px; }
+    .siguiente { right: 10px; }
+    .btn:hover { background-color: #c95bb8; color: #fff; }
+    .puntos { text-align: center; margin-top: 10px; }
+    .punto {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin: 0 5px;
+      background-color: #ddd;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .punto.activo { background-color: #a44ac9; }
+
+    /* Galería de productos */
+    .galeria-productos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px;
+    }
+    .producto {
+      background-color: #fff0fb;
+      border: 2px solid #d28edb;
+      border-radius: 12px;
+      padding: 15px;
+      width: 250px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .producto:hover { transform: scale(1.03); }
+    .producto img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .producto h3 {
+      font-size: 18px;
+      color: #5d0175;
+      margin: 10px 0 5px;
+    }
+    .producto p {
+      font-size: 14px;
+      color: #333;
+      flex-grow: 1;
+    }
+    .producto button {
+      background-color: #a44ac9;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    .producto button:hover{
+      background-color: #7a2b8d;
+    }
+
+ 
+    footer {
+      background-color: #500449;
+      color: white;
+      text-align: center;
+      padding: 10px;
+    }
+
+   
+    .producto.derecha {
+      margin-left: auto;
+    }
+
+    /* móvil */
+    @media (max-width: 600px) {
+      nav a { font-size: 14px; padding: 5px; }
+      .galeria-productos {
+        justify-content: center;
+      }
+      .producto {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+
+ footer {
+      background-color: #4a025f;
+      color: #ffffff;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    footer h4 {
+      margin-bottom: 10px;
+      font-size: 18px;
+      color: #fbe9ff;
+    }
+
+    footer ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    footer li {
+      margin-bottom: 8px;
+    }
+
+    footer a {
+      color: #fadfff;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-section {
+      margin-bottom: 20px;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+    }
+
+    .footer-bottom {
+      margin-top: 30px;
+      font-size: 14px;
+      color: #d7b3e5;
+    }
+
+
+
+
+
+
+
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Bienvenida al paraíso del maquillaje</h1>
+  </header>
+
+  <nav>
+    <ul>
+    
+      <li><a href="paguina5 index.html">Labiales</a></li>
+      <li><a href="paguina6 index.html">Sombras para ojos</a></li>
+      <li><a href="paguina7 index.html">Bases y más</a></li>
+      <li><a href="brochas-y-accesorios.html">Brochas & Accesorios</a></li>
+    </ul>
+  </nav>
+
+  <div class="carrusel">
+    <div class="slide activa">
+      <img class="carrusel-imagen" src="https://www.uzonepackaging.com/wp-content/uploads/2024/04/beauty-overconsumption-e1713152475260.jpg" alt="Labial 1">
+      <div class="texto-carrusel">Variedades</div>
+    </div>
+    <div class="slide">
+      <img class="carrusel-imagen" src="https://www.maquillajealicante.com/wp-content/uploads/2022/08/maquillajes.jpg" alt="Labial 2">
+      <div class="texto-carrusel">Ilumina tu belleza</div>
+    </div>
+    <div class="slide">
+      <img class="carrusel-imagen" src="https://www.nyxcosmetics.es/on/demandware.static/-/Library-Sites-NYXNGLSharedLibrary/es_ES/dwc7bdd60a/images/blogs/2024/mayo/tonos-pintalabios-piel-clara/tonos-pintalabios-piel-clara-1.jpg" alt="Labial 3">
+      <div class="texto-carrusel">Tintas para labios</div>
+    </div>
+    <button class="btn anterior">&#10094;</button>
+    <button class="btn siguiente">&#10095;</button>
+  </div>
+
+  <div class="puntos">
+    <span class="punto activo" data-indice="0"></span>
+    <span class="punto" data-indice="1"></span>
+    <span class="punto" data-indice="2"></span>
+  </div>
+
+  <div class="contenedor">
+    <h2>Tu belleza en un solo lugar</h2>
+    <h2>Busca lo que tu belleza necesita para resaltar</h2>
+  </div>
+
+  <div class="galeria-productos">
+    <div class="producto">
+      <img src="https://cdn2.melodijolola.com/media/files/rubor_en_polvo_rubor_central_me_lo_dijo_lola.jpg" alt="Rubor rosa suave | Urbana">
+      <h3>Rubor rosa suave | Urbana</h3>
+      <p>Color duradero, textura suave y acabado estético. Perfecto para un look sofisticado.</p>
+      <button>Comprar</button>
+    </div>
+
+    <div class="producto">
+      <img src="https://www.guiagenuina.com/content/images/2023/02/Untitled-design--13--1.jpg" alt="Iluminador | Urbana">
+      <h3>Iluminador | Urbana</h3>
+      <p>Color duradero, para que resaltes tu hermosura. Perfecto para verse exótica.</p>
+      <button>Comprar</button>
+    </div>
+
+    <div class="producto">
+      <img src="https://i5.walmartimages.com/seo/Color-Changing-Lip-Oil-Warm-Change-Glitter-Lip-Gloss-Brush-Color-Changing-Lip-Oil-Long-Lasting-Nourishing-Lip-Glow-Oil-Non-sticky-Primer-Lip-Tint_bdf96708-2b8f-4544-a0bd-041d33e086e3.caff1a338618033b68cea857fd90b7a1.jpeg" alt="Gloss Rosa Pastel Hidratante | Urbana">
+      <h3>Gloss Rosa Pastel Hidratante | Urbana</h3>
+      <p>Un tono suave que resalta la belleza natural de tus labios. Fórmula enriquecida con agentes hidratantes para confort todo el día.</p>
+      <button>Comprar</button>
+    </div>
+
+    <div class="producto ">
+      <img src="https://img.makeupalley.com/4/3/9/7/1007893.JPG" alt="Labial Humectante Avellana Perlado | Urbana">
+      <h3>Polvo compacto | Urbana</h3>
+      <p>Un tono cálido que sella la base y controla el brillo.</p>
+      <button>Comprar</button>
+    </div>
+
+    <div class="producto">
+      <img src="https://cdn1.productnation.co/stg/sites/5/5e72e9023993e.jpeg" alt="Rubor rojo | Urbana">
+      <h3>Rubor rojo | Urbana</h3>
+      <p>Tono llamativo con un acabado romántico.</p>
+      <button>Comprar</button>
+    </div>
+
+    <div class="producto">
+      <img src="https://m.media-amazon.com/images/I/71rnW+jizDL._AC_SS450_.jpg" alt="Iluminador rosa suave | Urbana">
+      <h3>Iluminador rosa suave | Urbana</h3>
+      <p>Tono suave que da un toque único.</p>
+      <button>Comprar</button>
+    </div>
+
+    <div class="producto">
+      <img src="https://d3e7ardzpaj3y4.cloudfront.net/image/catalog/product/1681035190_22539_26933994_FentyBeautyGlossBombHeat-HotCherry01-680x680.png" alt="Gloss rojo suave | Urbana">
+      <h3>Gloss rojo suave | Urbana</h3>
+      <p>Tono delicado y resaltante, que te hace ver deslumbrante.</p>
+      <button>Comprar</button>
+    </div>
+
+    <div class="producto">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.i4CxYn6iEoX_koNErMGwWwAAAA?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Base en polvo de acabado malvavisco | Urbana">
+      <h3>Base en polvo de acabado malvavisco | Urbana</h3>
+      <p>Tono suave y sofisticado que ayuda a relucir.</p>
+      <button>Comprar</button>
+    </div>
+
+
+
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+  <script>
+    let indice = 0;
+    const slides = document.querySelectorAll(".slide");
+    const puntos = document.querySelectorAll(".punto");
+    const siguiente = document.querySelector(".siguiente");
+    const anterior = document.querySelector(".anterior");
+
+    function mostrarSlide(index) {
+      slides.forEach(s => s.classList.remove("activa"));
+      puntos.forEach(p => p.classList.remove("activo"));
+      slides[index].classList.add("activa");
+      puntos[index].classList.add("activo");
+      indice = index;
+    }
+
+    function siguienteSlide() {
+      let nuevoIndice = (indice + 1) % slides.length;
+      mostrarSlide(nuevoIndice);
+    }
+
+    function anteriorSlide() {
+      let nuevoIndice = (indice - 1 + slides.length) % slides.length;
+      mostrarSlide(nuevoIndice);
+    }
+
+    setInterval(siguienteSlide, 4000);
+    siguiente.addEventListener("click", siguienteSlide);
+    anterior.addEventListener("click", anteriorSlide);
+
+    puntos.forEach(p => {
+      p.addEventListener("click", () => {
+        mostrarSlide(parseInt(p.getAttribute("data-indice")));
+      });
+    });
+  </script>
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h4>Mapa del sitio</h4>
+        <ul>
+          <li><a href="paguina4 index.html">Inicio</a></li>
+          <li><a href="paguina5 index.html">Labiales</a></li>
+          <li><a href="paguina6 index.html">Sombras para ojos</a></li>
+          <li><a href="paguina7 index.html">Bases</a></li>
+          <li><a href="#">Brochas</a></li>
+        </ul>
+      </div>
+
+<!--pie de paguina-->ssss
+
+      <div class="footer-section">
+        <h4>Contacto</h4>
+        <ul>
+          <li>Email: contacto@labialesymás.com</li>
+          <li>Tel: +503 6772 1892</li>
+        </ul>
+      </div>
+
+     
+
+   
+      <div class="footer-section">
+        <h4>Recursos</h4>
+        <ul>
+          
+          <li><a href="paguina2 index copy.html">Tutoriales</a></li>
+         
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      &copy; 2025 Labiales y más. Todos los derechos reservados.
+    </div>
+  </footer>
+
+
+
+
+</body>
+</html>
